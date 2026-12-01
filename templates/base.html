@@ -1,0 +1,232 @@
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <title>DRIPLY</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: black;
+        }
+
+        @media (max-width: 767px) {
+            .main-heading {
+                font-size: 25px !important;
+                line-height: 1.2;
+            }
+            .sub-heading {
+                font-size: 20px !important;
+                line-height: 1.2;
+            }
+            .main-description {
+                font-size: 14px;
+            }
+
+            .discover-btn {
+                font-size: 8px;
+                padding: 6px 10px !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container-fluid p-0 min-vh-100">
+
+    <nav class="navbar navbar-expand-md navbar-light bg-white px-3 px-md-5 py-3">
+
+        <a class="navbar-brand" href="{% url 'base' %}">
+            <img src="{% static 'image/logo1.png' %}"
+                 style="max-height:45px;"
+                 alt="">
+        </a>
+
+        <button class="navbar-toggler ml-auto"
+                type="button"
+                data-toggle="collapse"
+                data-target="#demo"
+                aria-controls="demo"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="demo">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item {% if request.path == '/base' %}active{% endif %}">
+                    <a class="nav-link px-3" href="{% url 'base' %}">
+                        HOME
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'login_fn' %}">
+                        COLLECTION
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'aboutus' %}">
+                        ABOUT US
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'contact' %}">
+                        CONTACT
+                    </a>
+                </li>
+
+            </ul>
+
+            <div class="my-2">
+
+                <a href="{% url 'login_fn' %}"
+                   class="btn px-4" style="color:black;">
+
+                    <i class="fas fa-user mr-2"></i>
+                    Login
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    {% block content %}
+    <div class="container col-12 col-md-9">
+
+        <div class="row align-items-center py-4">
+
+            <div class="col-12 col-md-5 text-left">
+
+                <p class="text-muted font-weight-bold small">
+                    WELCOME TO DRIPLY
+                </p>
+
+                <h1 class="font-weight-bold display-3 main-heading">
+                    STEP INTO
+                    <span class="d-block">YOUR STYLE.</span>
+                </h1>
+
+                <p class="font-weight-bold small mt-3">
+                    YOUR STYLE. YOUR STATEMENT. YOUR DRIP.
+                </p>
+
+                <a href="{% url 'login_fn' %}"
+                   class=" px-3 py-2 mt-5 discover-btn " 
+                   style="color:black;
+                          border: 1px solid black;
+                          text-decoration: none;
+                          border-radius: 20px;">
+
+                    DISCOVER MORE
+                    <i class="fas fa-arrow-right ml-2"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-12 col-md-7 text-center">
+
+
+                <img src="{% static 'image/jordan1.png' %}"
+                     class="img-fluid"
+                     alt="">
+
+
+            </div>
+
+            <div class="col-12 text-center mt-3">
+
+                <p class="text-muted main-description">
+
+                    Discover the latest in sneakers and streetwear.
+                    From iconic classics to the latest trends,
+                    find everything you need to express your style.
+
+                </p>
+
+            </div>
+
+            <div class="col-12 text-center my-5">
+            <h1 class="font-weight-bold sub-heading">IT'S BETTER ON DRIPLY.IN</h1>
+            <p class="font-weight-bold small mt-3">Move, Shop and Celebrate with the best of Shopping.</p>
+            <a href="{% url 'login_fn' %}" class="btn btn-dark discover-btn" style="background-color: black; border-radius: 18px;">Sign In</a>
+        </div>
+            
+
+        </div>
+
+    </div>
+{% endblock  %}
+</div>
+
+    <footer class="container-fluid py-4 px-4 mt-5 ">
+ <hr class="mt-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-12 col-md-4 mb-3 mb-md-0">
+
+                <span class="text-muted small">
+                    &copy; 2026 Driply, Inc. All rights reserved.
+                </span>
+
+            </div>
+
+            <div class="col-12 col-md-8 text-md-right">
+
+                <a href="#"
+                   class="text-muted text-decoration-none mx-2">
+                    Terms of Use
+                </a>
+
+                <a href="#"
+                   class="text-muted text-decoration-none mx-2">
+                    Privacy Policy
+                </a>
+
+                <a href="#"
+                   class="text-muted text-decoration-none mx-2">
+                    Store Claim Policy
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+<!-- JAVASCRIPT -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% extends "admin/admin_header.html" %} {% block content %}
+<div
+  class="container-fluid d-flex align-items-center justify-content-center mb-2"
+>
+  <div class="card pl-5 pr-5 pt-3 border-0 text-center mt-5">
+    <div class="card-body">
+      <h5 class="card-title text-center">ADD CATEGORY</h5>
+      {% if messages %} {% for m in messages %}
+      <div
+        class="alert alert-danger alert-dismissible fade show custom-alert text-center"
+        role="alert"
+      >
+
+        <i class="fa-solid fa-circle-exclamation mr-2"></i>
+           {{ m }}
+        <button
+          type="button"
+          class="close"
+          data-dismiss="alert"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      {% endfor %} {% endif %}
+      <form action="{% url 'add_categories' %}" method="post">
+        {% csrf_token %}
+        <div class="row">
+          <label for="cat" class="form-label mt-3">Category</label>
+          <input
+            type="text"
+            name="cat"
+            id="cat"
+            class="form-control"
+            placeholder="Enter category name"
+            required
+          />
+        </div>
+        <div class="row">
+          <label for="des" class="form-label mt-3">Description</label>
+          <input
+            type="text"
+            name="des"
+            id="des"
+            class="form-control"
+            placeholder="Enter category description"
+            required
+          />
+        </div>
+        <div class="row">
+          <button
+            type="submit"
+            class="btn btn-dark form-control mt-4 mb-2"
+            style="background-color: black"
+          >
+            Add Category
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

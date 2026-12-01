@@ -1,0 +1,256 @@
+
+{% extends "user/user_header.html" %}
+{% block content %}
+<div id="message"></div>
+<div class="container my-5 ">
+    <div class="row">
+
+        <div class="col-12 col-md-8">
+            <div class="row">
+
+                {% for d in details %}
+
+                <div class="col-12 col-md-6 mb-4" id="row{{ d.product_id }}">
+
+                    <div class="card border-0 rounded-lg shadow-sm h-100">
+                        <div class="card-body p-3">
+
+                            <div class="d-flex align-items-center">
+
+                                {% if d.product.image %}
+                                <img src="{{ d.product.image.url }}"
+                                     alt="{{ d.product.name }}"
+                                     class="rounded mr-3"
+                                     width="90" height="90"
+                                     style="object-fit: contain;">
+                                {% endif %}
+
+                                <div class="flex-grow-1">
+
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <h6 class="mb-1 font-weight-normal">
+                                            {{ d.product.name }}
+                                        </h6>
+
+                                        <i class="fas fa-ellipsis-v ml-2"></i>
+                                    </div>
+
+                                    <p class="text-muted small mb-3">
+                                        {{ d.product.description }}
+                                    </p>
+
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge badge-light p-2">
+                                            {{ d.product.brand }}
+                                        </span>
+
+                                        <strong class="text-nowrap">
+                                            ₹{{ d.product.price }}
+                                        </strong>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <span class="font-weight-bold small">
+                                    {{ d.product.category.Category }}
+                                </span>
+
+                                <div class="d-flex align-items-center">
+
+                                    <button class="btn btn-sm mr-2"
+                                            onclick="cart_item_delete({{ d.product_id }})">
+                                        <i class="far fa-trash-alt text-secondary"></i>
+                                    </button>
+
+                                    <div class="d-flex align-items-center bg-light rounded-pill p-1">
+
+                                        <button class="btn btn-sm btn-light rounded-circle"
+                                                onclick="decrement({{ d.product_id }})">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+
+                                        <span class="mx-2" id="qty{{ d.product_id }}">
+                                            {{ d.quantity }}
+                                        </span>
+
+                                        <button class="btn btn-sm btn-light rounded-circle"
+                                                onclick="increment({{ d.product_id }})">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <div class="col-12 text-center py-5">
+                    <h5>Your cart is empty</h5>
+                </div>
+
+                {% endfor %}
+
+            </div>
+        </div>
+
+        {% if details %}
+        <div class="col-12 col-md-4 mb-4">
+
+            <div class="card border-0 rounded-lg shadow-sm">
+                <div class="card-body p-4">
+
+                    <h5 class="font-weight-bold mb-4">
+                        Order Summary
+                    </h5>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted" >Subtotal</span>
+                        <span id="subtotal">₹{{total}}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Shipping</span>
+                        <span class="text-success">Free</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Tax</span>
+                        <span id="tax" >₹{{tax}}</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <strong>Total</strong>
+                        <strong class="h5 mb-0" id="total">₹{{grand_total}}</strong>
+                    </div>
+
+                    <a class="btn btn-dark btn-block"
+                            style="background-color: black; border-radius: 18px;"
+                            href='{% url "checkout" %}'>
+                        Proceed to Checkout
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+        update_total();
+    });
+    function update_total(){
+        $.ajax({
+            type: 'GET',
+            url: "{% url 'cart_total' %}",
+
+            success: function(response){
+                $('#subtotal').text('₹' + response.total);
+                $('#tax').text('₹' + response.tax);
+                $('#total').text('₹' + response.total);
+            }
+        });
+    }
+    function increment(pid){
+        $.ajax({
+            type:'POST',
+            url:"{% url 'increment' %}",
+            data:{
+                'pid':pid,
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            success:function(response){
+                if(response.success){
+                    $('#message').html('<div class="alert alert-success alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999;">' +
+                    response.msg +
+                    '<button type="button" class="close" data-dismiss="alert">' +
+                    '<span>&times;</span>' +
+                    '</button>' +
+                    '</div>');
+                    $('#qty' + pid).text(response.quantity);
+                    update_total();
+                    cart_count();
+
+        }
+            }
+        })
+    }
+
+     function decrement(pid){
+        $.ajax({
+            type:'POST',
+            url:"{% url 'decrement' %}",
+            data:{
+                'pid':pid,
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            success:function(response){
+                if(response.success){
+                    $('#message').html('<div class="alert alert-success alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999;">' +
+                    response.msg +
+                    '<button type="button" class="close" data-dismiss="alert">' +
+                    '<span>&times;</span>' +
+                    '</button>' +
+                    '</div>');
+                    if(response.quantity == 0) {
+                        $('#row' + pid).remove();
+                        update_total();
+                        cart_count();
+                    }
+                    else {
+                        $('#qty' + pid).text(response.quantity);
+                        update_total();
+                        cart_count();
+                    }
+        }
+        
+            }
+        })
+    }
+     function cart_item_delete(pid){
+        $.ajax({
+            type:'POST',
+            url:"{% url 'cart_item_delete' %}",
+            data:{
+                'pid':pid,
+                'csrfmiddlewaretoken': '{{ csrf_token }}'
+            },
+            success:function(response){
+                if(response.success){   
+                    $('#message').html('<div class="alert alert-success alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999;">' +
+                    response.msg +
+                    '<button type="button" class="close" data-dismiss="alert">' +
+                    '<span>&times;</span>' +
+                    '</button>' +
+                    '</div>');
+                    $('#row' + pid).remove();
+                    update_total();
+                    cart_count();
+        }
+            }
+        })
+    }
+</script>
+
+{% endblock %}

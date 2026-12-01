@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container-fluid d-flex align-items-center justify-content-center mb-2">
+            <div class="card pl-5 pr-5 pt-3 border-0 text-center mt-5 w-100"
+     style="max-width: 450px;">
+                <div class="card-body">
+                    <h5 class="card-title text-center ">Sign into your account</h5>
+                    {% if messages %}
+      {% for m in messages %}
+    <div class="alert
+        {% if m.tags == 'success' %}alert-success
+        {% else %}alert-danger
+        {% endif %}
+        alert-dismissible fade show custom-alert text-center"
+        role="alert">
+
+        {% if m.tags == 'success' %}
+            <i class="fa-solid fa-circle-check mr-2"></i>
+        {% else %}
+            <i class="fa-solid fa-circle-exclamation mr-2"></i>
+        {% endif %}
+
+        {{ m }}
+
+        <button type="button" class="close"
+                data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+{% endfor %}
+
+      {% endif %}
+                    <form action="{% url 'login_fn' %} " method ="post">
+        {% csrf_token %}
+
+                        <div class="row">
+                            <label for="" class="form-label mt-3 ">USER NAME</label>
+
+                            <input type="text" name="uname" id="uname" class="form-control" placeholder="Enter your username" required>
+
+                        </div>
+                        <div class="row ">
+                             <label for="" class="form-label mt-3">PASSWORD</label>
+
+                            <input type="password" name="pas" id="pas" class="form-control" placeholder="Password" required >
+                        </div>
+                        <div class="row">
+                            <button type="submit" class="btn btn-dark form-control mt-4 mb-2"
+                                style="background-color: black;">Sign in</button>
+                        </div>
+                        <h6 class=" text-muted h6 mt-5">Don't have an account?<a href="{% url 'register' %}"
+                                style="color: black; text-decoration: underline;">Sign up</a></h6>
+                    </form>
+                </div>
+            </div>
+        </div>
+{% comment %} <div class="container my-5 p-3" style="width:600px">
+    {% if messages %} 
+      {% for m in messages %}
+      <div class="alert alert-danger text-center">{{ m }}</div>
+      {% endfor %} {% endif %}
+    <form action="{% url 'login_fn' %} " method ="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="">user name</label>
+          <input type="text" name="uname" id="uname" class="form-control" placeholder="" required>
+        </div>
+        <div class="form-group">
+          <label for="">password</label>
+          <input type="password" name="pas" id="pas" class="form-control" placeholder="" required>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary form-control">submit</button>
+        </div>
+    </form>
+</div> {% endcomment %}
+{% endblock  %}

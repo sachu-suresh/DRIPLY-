@@ -1,0 +1,110 @@
+{% extends "admin/admin_header.html" %} {% block content %}
+
+<div
+  class="container-fluid d-flex align-items-center justify-content-center mb-2"
+>
+  <div
+    class="card pl-4 pr-4 pt-3 border-0 mt-5 mb-4"
+    style="width: 1200px; max-width: 100%"
+  >
+    <div class="card-body">
+      <h5 class="card-title text-center mb-4">USERS LIST</h5>
+      {% if messages %}
+      {% for m in messages %}
+    <div class="alert alert-success alert-dismissible fade show custom-alert text-center"
+        role="alert">
+
+
+            <i class="fa-solid fa-circle-check mr-2"></i>{{ m }}
+
+        <button type="button" class="close"
+                data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+{% endfor %}
+
+      {% endif %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center">
+          <thead style="background-color: black; color: white">
+            <tr>
+              <th>NO.</th>
+              <th>Profile</th>
+              <th>Full Name</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>User Type</th>
+              <th>Phone</th>
+              <th>Gender</th>
+              <th>Age</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for d in details %}
+
+            <tr>
+              <td>{{ forloop.counter }}.</td>
+
+              <td>
+                {% if d.profile %}
+                <img
+                  src="{{ d.profile.url }}"
+                  width="65"
+                  height="65"
+                  style="object-fit: cover; border-radius: 50%"
+                />
+                {% else %} No profile image {% endif %}
+              </td>
+
+              <td>{{ d.first_name }} {{ d.last_name }}</td>
+
+              <td>{{ d.username }}</td>
+
+              <td>{{ d.email }}</td>
+
+              <td>
+                {% if d.user_type == 1 %} Admin {% else %} User {% endif %}
+              </td>
+
+              <td>{{ d.phone }}</td>
+
+              <td>{{ d.gender }}</td>
+
+              <td>{{ d.age }}</td>
+
+              <td>
+                <a
+                  href="{% url 'delete_users' d.id %}"
+                  role="button"
+                  style="color: #dc3545; font-size: 18px"
+                  onclick="
+                    return confirm(
+                      'Are you sure you want to delete this User?',
+                    );
+                  "
+                >
+                  <i class="fa-regular fa-trash-can"></i>
+                </a>
+              </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+              <td colspan="10" class="text-center text-muted">
+                No users available.
+              </td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+
+{% extends "user/user_header.html" %}
+{% block content %}
+
+<div class="container  my-5 px-4">
+
+    <div class="row g-4">
+
+        <div class="col-12 col-md-7">
+
+            <div class="bg-white rounded d-flex justify-content-center align-items-center"
+                 style="height: 670px;">
+
+                {% if details.image %}
+                <img src="{{ details.image.url }}"
+                     class="img-fluid w-100 h-100 rounded"
+                     style="object-fit: contain;"
+                     alt="{{ details.name }}">
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-5">
+
+            <div class="p-3">
+
+                <h3>{{ details.name }}</h3>
+                <h5 class="mt-2 text-muted">{{details.description}}</h5>
+
+                <h6 class="text-muted mb-4">
+                    {{ details.brand }}
+                </h6>
+
+                <h4>₹{{ details.price }}</h4>
+
+                <p class="text-muted">Inclusive of all taxes</p>
+
+                <hr>
+
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h6 class="mb-0">Select Size</h6>
+
+    <a href="#" class="text-dark text-decoration-none small">
+        <i class="fas fa-ruler-combined mr-1"></i>
+        Size Guide
+    </a>
+
+</div>
+
+<div class="d-flex flex-wrap">
+
+    <button type="button" class="btn btn-outline-dark btn-sm mr-2 mb-2 px-3 py-2">S</button>
+
+    <button type="button" class="btn btn-outline-dark btn-sm mr-2 mb-2 px-3 py-2">M</button>
+
+    <button type="button" class="btn btn-outline-dark btn-sm mr-2 mb-2 px-3 py-2">L</button>
+
+    <button type="button" class="btn btn-outline-dark btn-sm mr-2 mb-2 px-3 py-2">XL</button>
+
+    <button type="button" class="btn btn-outline-dark btn-sm mr-2 mb-2 px-3 py-2">XXL</button>
+
+</div>
+
+
+                <button class="btn btn-dark btn-lg rounded-pill w-100 mt-4"
+                        onclick="add_to_cart({{ details.id }})"
+                        style="background-color:black">
+                    Add to Cart
+                </button>
+
+                <button class="btn btn-outline-dark btn-lg rounded-pill w-100 mt-3"
+                        style="background-color: white; color: black;"
+                        onmouseover="this.style.backgroundColor='black'; this.style.color='white';"
+                        onmouseout="this.style.backgroundColor='white'; this.style.color='black';">
+                    Favourite ♡
+                </button>
+
+                <div id="message" class="mt-3"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function add_to_cart(pid) {
+
+    $.ajax({
+        type: 'POST',
+        url: "{% url 'add_to_cart' %}",
+        data: {
+            'pid': pid,
+            'csrfmiddlewaretoken': '{{ csrf_token }}'
+        },
+
+        success: function(response) {
+            if(response.success) {
+                $('#message').html(
+                    '<div class="alert alert-success alert-dismissible fade show position-fixed" style="top: 20px; right: 20px; z-index: 9999;">' +
+                    response.msg +
+                    '<button type="button" class="close" data-dismiss="alert">' +
+                    '<span>&times;</span>' +
+                    '</button>' +
+                    '</div>'
+                );
+            }
+        }
+    });
+
+}
+</script>
+
+{% endblock %}

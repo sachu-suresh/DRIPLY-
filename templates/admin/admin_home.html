@@ -1,0 +1,71 @@
+{% extends "admin/admin_header.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="container col-12 col-md-9">
+
+        <div class="row align-items-center py-4">
+
+            <div class="col-6 col-md-5 text-left">
+
+                <p class="text-muted font-weight-bold small">
+    WELCOME TO DRIPLY ADMIN
+</p>
+
+<h1 class="font-weight-bold display-3 main-heading">
+    MANAGE
+    <span class="d-block">YOUR STORE.</span>
+</h1>
+
+<p class="font-weight-bold small mt-3">
+    YOUR STORE. YOUR CONTROL. YOUR DRIPLY.
+</p>
+
+                <a href="#"
+                   class=" px-3 py-2 mt-5 discover-btn " 
+                   style="color:black;
+                          border: 1px solid black;
+                          text-decoration: none;
+                          border-radius: 20px;">
+
+                     ADMIN DASHBOARD
+                    <i class="fas fa-arrow-right ml-2"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-6 col-md-7 text-center">
+
+
+                <img src="{% static 'image/jordan1.png' %}"
+                     class="img-fluid"
+                     alt="">
+
+
+            </div>
+
+            <div class="col-12 text-center mt-3">
+    <p class="text-muted main-description">
+        Manage your products, monitor orders and keep track
+        of your customers. Everything you need to run
+        your Driply store, all in one place.
+    </p>
+</div>
+
+            <div class="col-12 text-center my-5">
+            <h1 class="font-weight-bold sub-heading">
+    YOUR STORE, YOUR RULES.
+</h1>
+
+<p class="font-weight-bold small mt-3">
+    Manage smarter. Grow faster. Keep Driply moving.
+</p>
+        </div>
+            
+
+        </div>
+
+    </div>
+{% endblock  %}

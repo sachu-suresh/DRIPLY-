@@ -1,0 +1,124 @@
+{% extends "user/user_header.html" %} 
+ {%block content %}
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow border-0 rounded-4 bg-body-secondary">
+        
+        <div class="card-header text-center py-4 border-0"style="background-color: #f1f1f1; color: black;">
+          {% if details.profile %}
+<p class="text-right">
+    <a href="{% url 'profile_update' details.id %}" class="text-decoration-none " style="color: black;">
+        <i class="fa-solid fa-pen-to-square edit-icon"></i>
+    </a>
+</p>          <img
+            src="{{ details.profile.url }}"
+            class="rounded-circle"
+            alt="Profile"
+            height="120px"
+            width="120px"
+          />
+          {% endif %}
+
+          <h3 class="mb-1 text-dark mt-2">
+            {{ details.first_name }} {{ details.last_name }}
+          </h3>
+          <p class="mb-0 text-muted text-white">User Profile</p>
+        </div>
+        {% if messages %} {% for m in messages %} {% if 'success' in m.tags %}
+      <div class="alert alert-success text-center">{{ m }}</div>
+      {% elif 'error' in m.tags %}
+      <div class="alert alert-danger text-center">{{ m }}</div>
+      {% else %}
+      <div class="alert alert-info text-center">{{ m }}</div>
+      {% endif %} {% endfor %} {% endif %}
+        <div class="card-body p-4">
+          <div class="row mb-3 align-items-center">
+            <div class="col-5 text-muted">
+              <i class="fa-regular fa-user mr-2"></i> First Name
+            </div>
+            <div class="col-7 font-weight-bold">
+              {{ details.first_name }}
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-5 text-muted">
+              <i class="fa fa-user mr-2"></i> Last Name
+            </div>
+            <div class="col-7 font-weight-bold">
+              {{ details.last_name }}
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-5 text-muted">
+              <i class="fa fa-calendar mr-2"></i> Age
+            </div>
+            <div class="col-7 font-weight-bold">{{ details.age }}</div>
+          </div>
+
+          <hr />
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-5 text-muted">
+              <i class="fa fa-calendar mr-2"></i> Gender
+            </div>
+            <div class="col-7 font-weight-bold">{{ details.gender }}</div>
+          </div>
+
+          <hr />
+
+          
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-5 text-muted">
+              <i class="fa fa-phone mr-2"></i> Phone Number
+            </div>
+            <div class="col-7 font-weight-bold">{{ details.phone }}</div>
+          </div>
+
+          <hr />
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-5 text-muted">
+              <i class="fa fa-user-circle mr-2"></i> Username
+            </div>
+            <div class="col-7 font-weight-bold">
+              {{ details.username }}
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="row mb-3 align-items-center">
+            <div class="col-5 text-muted">
+              <i class="fa fa-envelope mr-2"></i> Email ID
+            </div>
+            <div class="col-7 font-weight-bold">{{ details.email }}</div>
+          </div>
+
+          <hr />
+
+          <div class="text-center mt-4">
+            <a
+              href="{% url "logout_fn" %}"
+              class="btn btn-white"
+              style="color: black;"
+              onclick="return confirm('Are you sure you want to exit from the site?');"
+            >
+            <i class="fa-solid fa-right-from-bracket text-danger"></i> Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

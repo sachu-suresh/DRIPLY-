@@ -1,0 +1,221 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+
+<div class="container py-4 py-md-5">
+
+    <div class="row align-items-center py-md-4">
+
+        <div class="col-12 col-md-6 mb-4 mb-md-0 text-center text-md-left">
+
+            <p class="text-muted font-weight-bold small">
+                WELCOME TO DRIPLY
+            </p>
+
+            <h1 class="font-weight-bold display-3 main-heading">
+                WEAR YOUR<br>
+                IDENTITY.<br>
+                OWN YOUR DRIP.
+            </h1>
+
+            <p class="text-muted mt-4 main-description">
+                Fashion is more than what you wear.
+                It's an expression of who you are.
+                Discover your style, make your statement
+                and let your drip do the talking.
+            </p>
+
+            <a href="{% url 'login_fn' %}"
+               class="btn btn-dark rounded-pill px-4 py-2 mt-3 discover-btn" style="background-color:black;">
+
+                DISCOVER MORE
+                <i class="fas fa-arrow-right ml-2"></i>
+
+            </a>
+
+        </div>
+
+        <div class="col-12 col-md-6 text-center">
+
+            <img src="{% static 'image/mlb.png' %}"
+                 class="img-fluid"
+                 alt="">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="container py-4 py-md-5">
+
+    <div class="row align-items-center py-md-4">
+
+        <div class="col-12 col-md-5 mb-3 mb-md-0">
+
+            <p class="text-muted font-weight-bold small">
+                OUR STORY
+            </p>
+
+            <h2 class="font-weight-bold display-4 sub-heading">
+                BUILT FOR THE LOVE OF STYLE.
+            </h2>
+
+        </div>
+
+        <div class="col-12 col-md-7">
+
+            <p class="text-muted main-description">
+                DRIPLY was created for people who see fashion
+                as more than just clothing. We are inspired by
+                sneaker culture, streetwear and the freedom
+                to express individuality.
+            </p>
+
+            <p class="text-muted main-description">
+                From timeless sneaker classics to modern
+                streetwear trends, we bring together styles
+                that help you stand out and feel confident.
+            </p>
+
+            <p class="font-weight-bold mt-4">
+                YOUR STYLE. YOUR STATEMENT. YOUR DRIP.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="container py-4 py-md-5">
+
+    <div class="text-center py-3 py-md-4">
+
+        <p class="text-muted font-weight-bold small">
+            THE DRIPLY CULTURE
+        </p>
+
+        <h1 class="font-weight-bold display-4 sub-heading">
+            MORE THAN FASHION.
+        </h1>
+
+        <p class="text-muted main-description">
+            It's about attitude, confidence and individuality.
+        </p>
+
+    </div>
+
+    <div class="row py-3 py-md-4">
+
+
+        <div class="col-12 col-md-6 mb-4">
+
+            <img src="{% static 'image/jordannew.png' %}"
+                 class="img-fluid rounded w-100"
+                 alt="">
+
+            <h4 class="font-weight-bold mt-4">
+                SNEAKER CULTURE.
+            </h4>
+
+            <p class="text-muted main-description">
+                From iconic classics to modern designs,
+                discover sneakers that define your style.
+                Every pair has a story to tell.
+            </p>
+
+        </div>
+
+
+
+        <div class="col-12 col-md-6 mb-4">
+
+            <img src="{% static 'image/logo1.png' %}"
+                 class="img-fluid rounded w-100"
+                 alt="">
+
+            <h4 class="font-weight-bold mt-4">
+                STREET STYLE.
+            </h4>
+
+            <p class="text-muted main-description">
+                Express yourself without limits.
+                Find your look, create your identity
+                and make every outfit count.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="container-fluid text-white py-4 py-md-5" style="background-color:black;">
+
+    <div class="container text-center py-5" >
+
+        <p class="text-secondary font-weight-bold small">
+            THE DRIPLY MINDSET
+        </p>
+
+        <h1 class="font-weight-bold display-3 main-heading">
+            OWN YOUR LOOK.<br>
+            OWN YOUR STORY.
+        </h1>
+
+        <p class="text-white-50 mx-auto mt-4 main-description">
+            We believe everyone has a unique style.
+            Our vision is to make fashion accessible,
+            exciting and a way to express yourself
+            without limits.
+        </p>
+
+        <p class="font-weight-bold mt-4">
+            STAY ORIGINAL. STAY CONFIDENT.
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<div class="container-fluid bg-light py-4 py-md-5">
+
+    <div class="container text-center py-5">
+
+        <p class="text-muted font-weight-bold small">
+            YOUR STYLE STARTS HERE
+        </p>
+
+        <h1 class="font-weight-bold display-3 main-heading">
+            FIND YOUR DRIP.
+        </h1>
+
+        <p class="text-muted mt-3 main-description">
+            Your style. Your statement. Your DRIPLY.
+        </p>
+
+        <a href="{% url 'login_fn' %}"
+           class="btn btn-dark rounded-pill px-5 py-3 mt-3 discover-btn"
+           style="background-color:black;">
+            JOIN DRIPLY
+            <i class="fas fa-arrow-right ml-2"></i>
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
